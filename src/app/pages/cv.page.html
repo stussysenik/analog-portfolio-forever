@@ -1,0 +1,55 @@
+<h1 class="page-title mb4">CV</h1>
+
+<section class="mb4">
+  <h2 class="section-label mb3">Languages</h2>
+  <div class="flex flex-wrap gap2">
+    @for (l of languages; track l) {
+      <span class="chip-link">{{ l }}</span>
+    }
+  </div>
+</section>
+
+<section class="mb4">
+  <h2 class="section-label mb3">Experience</h2>
+  <div class="work-list">
+    @for (exp of experience; track exp.t) {
+      <div class="work-row" style="cursor: default">
+        <div>
+          <span class="work-row__title">{{ exp.t }}</span>
+          <span class="work-row__date">{{ exp.o }} · {{ exp.l }}</span>
+        </div>
+        <span class="work-row__cat">{{ exp.p }}</span>
+      </div>
+    }
+  </div>
+</section>
+
+<section class="mb4">
+  <h2 class="section-label mb3">Education</h2>
+  <div class="work-list">
+    @for (edu of education; track edu.t) {
+      <div class="work-row" style="cursor: default">
+        <div>
+          <span class="work-row__title">{{ edu.t }}</span>
+          <span class="work-row__date">{{ edu.o }} · {{ edu.l }}</span>
+        </div>
+        <span class="work-row__cat">{{ edu.p }}</span>
+      </div>
+    }
+  </div>
+</section>
+
+<section>
+  <h2 class="section-label mb3">Awards</h2>
+  <div class="work-list">
+    @for (award of awards; track award.t) {
+      <div class="work-row" style="cursor: default">
+        <div>
+          <span class="work-row__title">{{ award.t }}</span>
+          <span class="work-row__date">{{ award.o }}</span>
+        </div>
+        <span class="work-row__cat">{{ award.p }}</span>
+      </div>
+    }
+  </div>
+</section>

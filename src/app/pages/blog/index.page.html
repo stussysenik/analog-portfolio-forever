@@ -1,0 +1,20 @@
+<h1 class="page-title mb4">Blog</h1>
+<div class="work-list">
+  @for (post of posts; track post.slug) {
+    <a [routerLink]="['/blog', post.slug]" class="work-row">
+      <div class="work-row__left">
+        <span class="work-row__title">{{ post.attributes.title }}</span>
+        <span class="work-row__date" style="margin-top: 0.125rem">
+          {{ post.attributes.publishedAt }} · {{ post.attributes.excerpt }}
+        </span>
+      </div>
+      @if (post.attributes.tags?.length) {
+        <div class="flex gap1" style="flex-shrink: 0">
+          @for (tag of post.attributes.tags; track tag) {
+            <span class="tag-chip">{{ tag }}</span>
+          }
+        </div>
+      }
+    </a>
+  }
+</div>

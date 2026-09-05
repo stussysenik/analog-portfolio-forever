@@ -1,0 +1,18 @@
+@if (post(); as p) {
+  <a routerLink="/blog" class="back-link">← Blog</a>
+  <article>
+    <h1 class="page-title">{{ p.attributes.title }}</h1>
+    <div class="page-meta">
+      <time>{{ p.attributes.publishedAt }}</time>
+      @for (tag of p.attributes.tags; track tag) {
+        <span class="tag-chip">{{ tag }}</span>
+      }
+    </div>
+    <div class="prose">
+      <analog-markdown [content]="p.content" />
+    </div>
+  </article>
+} @else {
+  <a routerLink="/blog" class="back-link">← Blog</a>
+  <p style="color: var(--text-muted)">No Content Found</p>
+}

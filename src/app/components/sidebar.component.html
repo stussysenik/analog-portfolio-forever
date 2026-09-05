@@ -1,0 +1,31 @@
+<aside class="sidebar sidebar--desktop">
+  <div class="sidebar__top">
+    <a routerLink="/" class="sidebar__wordmark">{{ profile.name }}</a>
+    <p class="sidebar__summary measure">{{ profile.shortBio }}</p>
+    <nav class="sidebar__nav">
+      @for (item of nav; track item.route) {
+        <a
+          [routerLink]="item.route"
+          [class]="navClass(item.route)"
+          [style.color]="isActive(item.route) ? 'var(--text)' : 'var(--text-subtle)'"
+          [style.font-weight]="isActive(item.route) ? '600' : null"
+        >
+          {{ item.label }}
+        </a>
+      }
+    </nav>
+  </div>
+  <div class="sidebar__bottom">
+    <div class="sidebar__socials">
+      @for (link of socialLinks; track link.url) {
+        <a [href]="link.url" target="_blank" rel="noreferrer noopener" class="sidebar__social-link">
+          {{ link.label }} ↗
+        </a>
+      }
+    </div>
+    <div class="sidebar__status">
+      <span class="status-dot"></span>
+      available
+    </div>
+  </div>
+</aside>

@@ -1,0 +1,63 @@
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 1.5rem;
+  border-right: 1px solid var(--keyline);
+}
+.sidebar--desktop {
+  display: none;
+}
+@media (width >= 64rem) {
+  .sidebar--desktop {
+    display: flex;
+  }
+}
+.sidebar__wordmark {
+  font-size: 1.25rem;
+  font-weight: 700;
+  display: block;
+  margin-bottom: 0.5rem;
+  color: var(--text);
+  text-decoration: none;
+}
+.sidebar__summary {
+  font-size: 0.875rem;
+  color: var(--text-subtle);
+  line-height: 1.5;
+  margin-bottom: 0.75rem;
+}
+.sidebar__nav {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+:host ::ng-deep .nav-link {
+  text-decoration: none;
+  transition: opacity 0.15s;
+}
+:host ::ng-deep .nav-link:hover {
+  opacity: 0.7;
+}
+.sidebar__socials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  font-size: 0.75rem;
+  color: var(--text-subtle);
+}
+.sidebar__social-link {
+  color: var(--text-subtle);
+  text-decoration: none;
+}
+.sidebar__social-link:hover {
+  opacity: 0.7;
+}
+.sidebar__status {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  color: var(--text-subtle);
+  font-size: 0.75rem;
+  margin-top: 0.5rem;
+}

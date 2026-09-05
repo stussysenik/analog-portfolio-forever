@@ -1,0 +1,12 @@
+<nav class="mobile-dock">
+  @for (item of nav; track item.route) {
+    <a
+      [routerLink]="item.route"
+      class="mobile-dock__item"
+      [class.mobile-dock__item--active]="isActive(item.route)"
+    >
+      <span class="mobile-dock__icon">{{ item.icon }}</span>
+      <span class="mobile-dock__label">{{ item.label }}</span>
+    </a>
+  }
+</nav>

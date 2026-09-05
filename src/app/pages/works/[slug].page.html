@@ -1,0 +1,35 @@
+@if (work) {
+  <a routerLink="/" class="back-link">← Back</a>
+  <h1 class="page-title">{{ work.attributes.title }}</h1>
+  <div class="page-meta">
+    <span>{{ workDate(work) }}</span>
+    @if (work.attributes.featured) {
+      <span
+        class="work-row__dot"
+        [style.background]="featuredColorMap[work.attributes.featured]"
+        style="display: inline-block"
+      ></span>
+    }
+    <span>{{ work.attributes.category }}</span>
+    @if (work.attributes.tools) {
+      <span>{{ work.attributes.tools.join(", ") }}</span>
+    }
+  </div>
+  @if (work.content) {
+    <div class="prose">
+      <analog-markdown [content]="work.content" />
+    </div>
+  }
+  @if (work.attributes.links?.length) {
+    <div class="flex flex-wrap gap2" style="margin-top: 1.5rem">
+      @for (link of work.attributes.links; track link.url) {
+        <a [href]="link.url" target="_blank" rel="noreferrer noopener" class="chip-link">
+          {{ link.label }} ↗
+        </a>
+      }
+    </div>
+  }
+} @else {
+  <a routerLink="/" class="back-link">← Back</a>
+  <p style="color: var(--text-muted)">No Content Found</p>
+}

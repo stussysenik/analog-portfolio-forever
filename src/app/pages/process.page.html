@@ -1,0 +1,12 @@
+<h1 class="page-title mb4">Process</h1>
+<div class="work-list">
+  @for (s of steps; track s.n) {
+    <div class="work-row" style="cursor: default">
+      <span class="process-num">{{ s.n }}</span>
+      <div style="flex: 1">
+        <span class="work-row__title fw6">{{ s.t }}</span>
+        <span class="work-row__date">{{ s.d }}</span>
+      </div>
+    </div>
+  }
+</div>

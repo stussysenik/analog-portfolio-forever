@@ -1,0 +1,75 @@
+<section class="mb5">
+  <h1
+    class="mb2"
+    style="font-size: clamp(2rem, 5vw, 3.5rem); line-height: 1; letter-spacing: -0.02em; font-weight: 300"
+  >
+    {{ profile.name }}
+  </h1>
+  <p class="mb3" style="font-size: 1.25rem; color: var(--text-subtle)">{{ profile.tagline }}</p>
+  @for (line of bioLines; track line) {
+    <p class="mb2" style="max-width: 36rem; line-height: 1.6; color: var(--text-subtle)">{{ line }}</p>
+  }
+</section>
+
+<section class="mb5">
+  <h2 class="section-label mb3">Works</h2>
+  <div class="work-list">
+    @for (work of works; track work.slug) {
+      <a [routerLink]="['/works', work.slug]" class="work-row">
+        <div class="work-row__left">
+          <span class="work-row__date">{{ workDate(work) }}</span>
+          <span class="work-row__title">{{ work.attributes.title }}</span>
+        </div>
+        <div class="work-row__right">
+          @if (work.attributes.featured) {
+            <span
+              class="work-row__dot"
+              [style.background]="featuredColorMap[work.attributes.featured]"
+            ></span>
+          }
+          <span class="work-row__cat">{{ work.attributes.category }}</span>
+        </div>
+      </a>
+    }
+  </div>
+</section>
+
+<section class="mb5">
+  <h2 class="section-label mb3">Talks</h2>
+  <p class="f6" style="color: var(--text-subtle)">
+    26' season — <a href="#" style="text-decoration: underline">info ↗</a>
+  </p>
+</section>
+
+@if (posts.length > 0) {
+  <section class="mb5">
+    <h2 class="section-label mb3">Notes</h2>
+    <div class="work-list">
+      @for (post of posts.slice(0, 3); track post.slug) {
+        <a [routerLink]="['/blog', post.slug]" class="work-row">
+          <div class="work-row__left">
+            <span class="work-row__title">{{ post.attributes.title }}</span>
+            <span class="work-row__date" style="margin-top: 0.125rem">
+              {{ post.attributes.publishedAt }} · {{ post.attributes.excerpt }}
+            </span>
+          </div>
+        </a>
+      }
+    </div>
+  </section>
+}
+
+<section class="mb5">
+  <h2 class="section-label mb3">Connections</h2>
+  <div class="flex flex-wrap gap2">
+    @for (link of socialLinks; track link.url) {
+      <a [href]="link.url" target="_blank" rel="noreferrer noopener" class="chip-link">
+        {{ link.label }} ↗
+      </a>
+    }
+  </div>
+</section>
+
+<p class="f6 tc" style="color: var(--text-muted); margin-top: 3rem">
+  Analog · Angular · UnoCSS · Tachyons
+</p>

@@ -1,0 +1,26 @@
+<div class="shell">
+  <app-sidebar [activePath]="activePath" />
+  <app-mobile-nav [activePath]="activePath" />
+
+  <main class="main">
+    <div class="main-content">
+      <router-outlet />
+    </div>
+
+    <footer class="footer">
+      <div class="flex items-center gap3" style="flex-wrap: wrap">
+        <span>Edition {{ profile.edition }} · {{ year }}</span>
+        <span class="mobile-hidden" style="color: var(--text-muted)">{{ activePath }}</span>
+        <span class="flex items-center gap1">
+          <span class="status-dot"></span>
+          available
+        </span>
+      </div>
+      <div class="flex items-center gap2">
+        <app-theme-toggle />
+        <app-font-toggle />
+        <span style="color: var(--text-muted); cursor: default">♥</span>
+      </div>
+    </footer>
+  </main>
+</div>
